@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Student triage desk</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9h5l3-5h6M7 9l3 5h6" />
+          </svg>
+        </span>
+        <span class="brand-name">Triage desk</span>
+        <span class="tag">Demo &middot; sample data</span>
+      </div>
+      <div class="seg" role="tablist" aria-label="Switch view">
+        <button role="tab" id="tab-student" aria-selected="true" aria-controls="student">Student view</button>
+        <button role="tab" id="tab-staff" aria-selected="false" aria-controls="staff">
+          Staff view <span class="count" id="staffCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="student" role="tabpanel" aria-labelledby="tab-student">
+      <div class="grid-student">
+        <div class="main-col">
+          <h1>What's going on?</h1>
+          <p class="lede">Write it the way you'd say it, messy is fine. We'll work out who needs to handle it and tell you what happens next.</p>
+          <form id="intake" novalidate>
+            <label for="msg" class="sr">Describe your problem</label>
+            <textarea id="msg" placeholder="e.g. I paid my fee 3 days ago, my hall ticket is blocked, and my exam is tomorrow at 9 AM!"></textarea>
+            <div id="formErr" class="err" hidden>Write a sentence or two first, then send.</div>
+            <div class="send-row">
+              <button class="btn primary" type="submit" id="sendBtn">Send</button>
+              <span class="hint">No forms to fill. Your ID, programme and exam schedule are already attached.</span>
+            </div>
+          </form>
+          <div class="examples" id="examples"></div>
+          <div id="result" aria-live="polite"></div>
+        </div>
+
+        <aside class="side-col">
+          <div class="ctx" id="studentContext"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="staff" role="tabpanel" aria-labelledby="tab-staff" hidden>
+      <div class="staff-head">
+        <div>
+          <h1>Queue</h1>
+          <p class="lede">Most urgent first. Each case arrives summarised, with the facts already pulled and a reply ready to send.</p>
+        </div>
+        <div class="role">
+          <label for="role">Viewing as</label>
+          <select id="role"></select>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid-staff">
+        <div class="queue" id="queue" role="list"></div>
+        <div class="detail" id="detail"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
