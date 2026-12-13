@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Student Support Desk · Track 01</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <button class="brand" type="button" id="brandHome" aria-label="Go to Overview">
+        <span class="mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9h5l3-5h6M7 9l3 5h6" />
+          </svg>
+        </span>
+        <span class="brand-name">Student Support Desk</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="tag">Track 01</span>
+      </button>
+
+      <div class="header-right">
+        <nav class="nav-tabs" role="tablist" aria-label="Workspace navigation">
+          <button role="tab" id="tab-landing" aria-selected="true" aria-controls="landing">Overview</button>
+          <button role="tab" id="tab-student" aria-selected="false" aria-controls="student">Raise a Complaint</button>
+          <button role="tab" id="tab-tickets" aria-selected="false" aria-controls="tickets">My Tickets</button>
+          <button role="tab" id="tab-staff" aria-selected="false" aria-controls="staff">
+            Staff Queue <span class="count" id="staffCount">0</span>
+          </button>
+        </nav>
+        <button class="kbd-trigger" type="button" id="cmdOpenBtn" aria-label="Open command palette">
+          <span>Command</span>
+          <kbd id="cmdShortcutLabel">Cmd+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Screen 1: Landing / Sign-in (two-column 5/7 hero + persona shortcuts + sample stats) -->
+    <section id="landing" class="landing-section view-panel" role="tabpanel" aria-labelledby="tab-landing">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="landing-title">One track. One student. The right support.</h1>
+          <p class="landing-desc">
+            Describe your academic, fee, hostel, or IT issue in plain language. Our triage desk classifies urgency, asks only what is needed, and routes your case to the right department.
+          </p>
+          <div class="landing-actions">
+            <button class="btn primary" type="button" id="landingRaiseBtn">Raise a Complaint</button>
+            <button class="btn quiet" type="button" id="landingStaffBtn">Open Staff Queue</button>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="./assets/triage-illustration.jpg"
+            alt="Student support request routed to a prioritized university dashboard"
+            width="664"
+            height="352"
+          >
+        </figure>
+      </div>
+
+      <hr class="hairline">
+
+      <section class="persona-section" aria-labelledby="personaHeading">
+        <div class="persona-head">
+          <div class="persona-head-copy">
+            <h2 id="personaHeading">Who are you today?</h2>
+            <p class="note">Choose a scenario to pre-fill the complaint box and see how the desk routes it.</p>
+          </div>
+          <div class="persona-carousel-nav" aria-label="Scroll persona cards">
+            <button class="btn quiet sm" type="button" id="personaPrev" aria-label="Previous persona">Previous</button>
+            <button class="btn quiet sm" type="button" id="personaNext" aria-label="Next persona">Next</button>
+          </div>
+        </div>
+        <div class="persona-grid" id="personaGrid"></div>
+      </section>
+
+      <hr class="hairline">
+
+      <!-- Sample metrics for Track 01 overview (sample data) -->
+      <div class="landing-stats" aria-label="Service overview metrics">
+        <div>
+          <div class="landing-stat-value">94%</div>
+          <div class="landing-stat-label">First-time routing accuracy</div>
+        </div>
+        <div>
+          <div class="landing-stat-value">&lt; 2 min</div>
+          <div class="landing-stat-label">Average triage time</div>
+        </div>
+        <div>
+          <div class="landing-stat-value">8 Depts</div>
+          <div class="landing-stat-label">Unified case tracking</div>
+        </div>
+      </div>
+
+      <footer class="landing-footer">
+        <span>ServiceNow Co-Innovation Day &middot; Track 01</span>
+        <span>Protected by Institutional SSO</span>
+      </footer>
+    </section>
+
+    <!-- Screen 2: Student — Raise a Complaint -->
+    <section id="student" class="view-panel" role="tabpanel" aria-labelledby="tab-student" hidden>
+      <div class="grid-student">
+        <div class="main-col">
+          <h1>Raise a complaint</h1>
+          <p class="lede">
+            Write what happened in plain language. We route your ticket to the right team and tell you when to expect a reply.
+          </p>
+
+          <div class="process-strip" aria-label="What happens next">
+            <div class="process-step"><span class="process-step-title"><span class="process-num">01</span><b>Describe</b></span><span>in plain words</span></div>
+            <div class="process-step"><span class="process-step-title"><span class="process-num">02</span><b>We route it</b></span><span>to the right office</span></div>
+            <div class="process-step"><span class="process-step-title"><span class="process-num">03</span><b>A person replies</b></span><span>with an SLA target</span></div>
+          </div>
+
+          <form id="intake" class="intake-form" novalidate>
+            <label for="msg" class="field-label">Describe your issue</label>
+            <textarea
+              id="msg"
+              name="message"
+              placeholder="Example: I paid my tuition fee 3 days ago, my hall ticket is still blocked, and my exam is tomorrow at 9:00 AM."
+            ></textarea>
+            <div id="liveFaqHint" class="faq-hint" hidden aria-live="polite"></div>
+            <div id="formErr" class="err" hidden>Enter a short description of your issue before analyzing.</div>
+            <div class="send-row">
+              <button class="btn primary" type="submit" id="sendBtn">Analyze Issue</button>
+              <span class="hint">Your student ID, programme, and exam schedule are already attached. <span class="kbd-hint" id="sendShortcutHint">Ctrl+Enter to send</span></span>
+            </div>
+          </form>
+
+          <div class="examples" id="examples"></div>
+          <div id="result" aria-live="polite"></div>
+        </div>
+
+        <aside class="side-col">
+          <div class="ctx" id="studentContext"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Screen 3: Student — My Tickets -->
+    <section id="tickets" class="view-panel" role="tabpanel" aria-labelledby="tab-tickets" hidden>
+      <div class="page-head">
+        <div>
+          <h1>My tickets</h1>
+          <p class="lede">Track status, assigned departments, and staff replies for your submitted cases.</p>
+        </div>
+        <button class="btn primary" type="button" id="myTicketsRaiseBtn">Raise a Complaint</button>
+      </div>
+      <div class="tickets-table-wrap" id="myTicketsList"></div>
+    </section>
+
+    <!-- Screen 4 & 5: Staff — Priority Queue & Actions -->
+    <section id="staff" class="view-panel" role="tabpanel" aria-labelledby="tab-staff" hidden>
+      <div class="staff-head">
+        <div>
+          <h1>Priority queue</h1>
+          <p class="lede">Sorted P1 to P4 by urgency and SLA deadline. Select a ticket to review details or respond.</p>
+        </div>
+        <div class="staff-controls">
+          <div class="role">
+            <label for="role">Team</label>
+            <select id="role" name="department"></select>
+          </div>
+          <button class="btn quiet sm" type="button" id="shortcutToggle" aria-expanded="false" aria-controls="shortcutSheet">
+            Shortcuts <kbd>?</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div id="shortcutSheet" class="shortcut-sheet" hidden>
+        <div class="eyebrow">Queue keyboard shortcuts</div>
+        <div class="shortcut-grid">
+          <div class="shortcut-row"><span>Next ticket</span><kbd>J</kbd></div>
+          <div class="shortcut-row"><span>Previous ticket</span><kbd>K</kbd></div>
+          <div class="shortcut-row"><span>Focus Reply to Student</span><kbd>R</kbd></div>
+          <div class="shortcut-row"><span>Switch to Internal Note</span><kbd>N</kbd></div>
+          <div class="shortcut-row"><span>Escalate to Supervisor</span><kbd>E</kbd></div>
+          <div class="shortcut-row"><span>Command palette</span><kbd>Cmd/Ctrl + K</kbd></div>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div class="grid-staff">
+        <div class="queue" id="queue" role="list"></div>
+        <div class="detail" id="detail"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Cmd/Ctrl + K Command Palette -->
+  <div id="cmdPalette" class="cmd-backdrop" hidden>
+    <div class="cmd-box" role="dialog" aria-modal="true" aria-labelledby="cmdInput">
+      <input
+        id="cmdInput"
+        class="cmd-input"
+        type="text"
+        placeholder="Type a command or team name..."
+        aria-label="Command palette search"
+      >
+      <div id="cmdList" class="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
